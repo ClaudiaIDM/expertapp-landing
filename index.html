@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExpertApp — Gestiona tu negocio como un experto</title>
+  <meta name="description" content="ExpertApp centraliza tus clientes, contratos, pedidos y facturación en una sola plataforma. Ideal para emprendedores chilenos que venden por Instagram, TikTok o que gestionan una o varias empresas." />
+  <meta property="og:title" content="ExpertApp — Gestiona tu negocio como un experto" />
+  <meta property="og:description" content="La plataforma CRM hecha para emprendedores chilenos. Organiza tus ventas, clientes y pedidos desde un solo lugar." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #2563EB;
+      --primary-light: #EFF6FF;
+      --primary-dark: #1E40AF;
+      --navy: #0F172A;
+      --slate: #64748B;
+      --muted: #94A3B8;
+      --border: #E2E8F0;
+      --bg: #F8FAFC;
+      --white: #FFFFFF;
+      --green: #059669;
+      --green-light: #D1FAE5;
+      --amber: #D97706;
+      --red: #EF4444;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sora { font-family: 'Sora', sans-serif; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-icon {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-logo-text { font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 700; color: var(--navy); }
+    .nav-logo-text span { color: var(--primary); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { font-size: 13px; color: var(--slate); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-actions { display: flex; gap: 8px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; border: none; font-family: 'Inter', sans-serif; transition: opacity 0.15s; }
+    .btn:hover { opacity: 0.88; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-outline { background: transparent; color: var(--navy); border: 0.5px solid var(--border); }
+    .btn-lg { padding: 13px 28px; font-size: 15px; border-radius: 10px; }
+    .btn-ghost { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 80px 5% 72px;
+      text-align: center;
+      background: linear-gradient(180deg, #F0F7FF 0%, #FFFFFF 100%);
+      border-bottom: 0.5px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    .hero > *:not(.hero-bg-svg) {
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--primary-light); color: var(--primary);
+      font-size: 12px; font-weight: 600;
+      padding: 5px 14px; border-radius: 20px;
+      border: 0.5px solid #BFDBFE;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800; line-height: 1.15;
+      max-width: 760px; margin: 0 auto 20px;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 span { color: var(--primary); }
+    .hero p {
+      font-size: clamp(15px, 2vw, 17px);
+      color: var(--slate); max-width: 540px;
+      margin: 0 auto 36px; line-height: 1.75;
+    }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+    .hero-trust {
+      display: flex; align-items: center; justify-content: center;
+      gap: 24px; flex-wrap: wrap;
+    }
+    .hero-trust-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--slate); }
+    .hero-trust-item i { color: var(--green); font-size: 14px; }
+
+    /* ── TRACKS ── */
+    .tracks { padding: 72px 5%; background: var(--white); }
+    .section-label { font-size: 11px; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .section-title { font-family: 'Sora', sans-serif; font-size: clamp(22px, 3vw, 32px); font-weight: 700; margin-bottom: 10px; }
+    .section-sub { font-size: 15px; color: var(--slate); line-height: 1.7; max-width: 500px; }
+    .tracks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
+    .track-card {
+      border-radius: 16px; padding: 32px;
+      border: 0.5px solid var(--border);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .track-card.social { background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%); border-color: transparent; }
+    .track-card.empresa { background: var(--bg); }
+    .track-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .track-icon.social-ic { background: rgba(255,255,255,0.12); }
+    .track-icon.empresa-ic { background: var(--primary-light); }
+    .track-title { font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 700; }
+    .track-card.social .track-title { color: white; }
+    .track-desc { font-size: 14px; line-height: 1.65; }
+    .track-card.social .track-desc { color: rgba(255,255,255,0.7); }
+    .track-card.empresa .track-desc { color: var(--slate); }
+    .track-feats { display: flex; flex-direction: column; gap: 8px; }
+    .track-feat { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .track-card.social .track-feat { color: rgba(255,255,255,0.85); }
+    .track-card.empresa .track-feat { color: var(--slate); }
+    .track-feat i { font-size: 14px; flex-shrink: 0; }
+    .track-card.social .track-feat i { color: #60A5FA; }
+    .track-card.empresa .track-feat i { color: var(--green); }
+
+    /* ── PAIN ── */
+    .pain { padding: 72px 5%; background: var(--bg); border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); }
+    .pain-title { font-family: 'Sora', sans-serif; font-size: clamp(20px, 3vw, 28px); font-weight: 700; text-align: center; margin-bottom: 36px; }
+    .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .pain-card { background: var(--white); border-radius: 12px; border: 0.5px solid var(--border); padding: 20px; display: flex; gap: 14px; }
+    .pain-icon { font-size: 20px; color: var(--red); flex-shrink: 0; margin-top: 2px; }
+    .pain-card-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .pain-card-desc { font-size: 12px; color: var(--slate); line-height: 1.6; }
+
+    /* ── FEATURES ── */
+    .features { padding: 80px 5%; background: var(--white); }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 40px; }
+    .feat-card { background: var(--bg); border-radius: 12px; border: 0.5px solid var(--border); padding: 22px; transition: border-color 0.15s, transform 0.15s; }
+    .feat-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .feat-icon { width: 38px; height: 38px; border-radius: 9px; background: var(--primary-light); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+    .feat-icon i { font-size: 19px; color: var(--primary); }
+    .feat-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .feat-desc { font-size: 12px; color: var(--slate); line-height: 1.65; }
+
+    /* ── MULTIEMPRESA ── */
+    .multi { padding: 80px 5%; background: var(--primary-light); border-top: 0.5px solid #BFDBFE; border-bottom: 0.5px solid #BFDBFE; }
+    .multi-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; max-width: 1000px; margin: 0 auto; }
+    .multi-feats { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+    .multi-feat { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--slate); }
+    .multi-feat i { color: var(--green); font-size: 15px; }
+    .multi-mock { background: var(--white); border-radius: 14px; border: 0.5px solid var(--border); overflow: hidden; box-shadow: 0 4px 24px rgba(37,99,235,0.1); }
+    .mock-header { padding: 14px 16px; border-bottom: 0.5px solid var(--border); display: flex; align-items: center; gap: 8px; }
+    .mock-logo-icon { width: 26px; height: 26px; border-radius: 7px; background: var(--primary); display: flex; align-items: center; justify-content: center; }
+    .mock-logo-text { font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700; color: var(--navy); }
+    .mock-logo-text span { color: var(--primary); }
+    .mock-company { padding: 10px 14px; display: flex; align-items: center; gap: 10px; border-bottom: 0.5px solid var(--bg); cursor: pointer; transition: background 0.15s; }
+    .mock-company:hover { background: var(--bg); }
+    .mock-company.active { background: var(--primary-light); }
+    .mock-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .mock-company-name { font-size: 12px; font-weight: 500; flex: 1; }
+    .mock-company.active .mock-company-name { color: var(--primary-dark); }
+    .mock-company-name-inactive { color: var(--slate); }
+    .mock-hint { padding: 10px 14px; font-size: 11px; color: var(--muted); }
+
+    /* ── PLANES ── */
+    .planes { padding: 80px 5%; background: var(--white); }
+    .planes-tabs { display: flex; gap: 6px; background: var(--bg); border-radius: 10px; padding: 4px; width: fit-content; margin: 32px auto 40px; }
+    .planes-tab { padding: 8px 20px; border-radius: 7px; font-size: 13px; font-weight: 500; cursor: pointer; border: none; background: transparent; color: var(--slate); font-family: 'Inter', sans-serif; transition: all 0.15s; }
+    .planes-tab.active { background: var(--white); color: var(--navy); font-weight: 600; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .planes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 900px; margin: 0 auto; }
+    .plan-card { border-radius: 14px; border: 0.5px solid var(--border); padding: 28px; display: flex; flex-direction: column; gap: 0; background: var(--white); }
+    .plan-card.featured { border: 2px solid var(--primary); }
+    .plan-popular { display: inline-block; background: var(--primary-light); color: var(--primary); font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin-bottom: 14px; }
+    .plan-name { font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .plan-desc { font-size: 13px; color: var(--slate); margin-bottom: 20px; line-height: 1.6; }
+    .plan-feats { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; flex: 1; }
+    .plan-feat { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--slate); }
+    .plan-feat i { color: var(--green); font-size: 13px; flex-shrink: 0; }
+    .plan-cta { width: 100%; padding: 11px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; text-align: center; text-decoration: none; display: block; transition: opacity 0.15s; }
+    .plan-cta:hover { opacity: 0.88; }
+    .plan-cta.primary { background: var(--primary); color: white; border: none; }
+    .plan-cta.outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+
+    /* ── CTA FINAL ── */
+    .cta-final { padding: 80px 5%; background: var(--navy); text-align: center; }
+    .cta-final h2 { font-family: 'Sora', sans-serif; font-size: clamp(24px, 3vw, 36px); font-weight: 700; color: white; margin-bottom: 12px; }
+    .cta-final p { font-size: 15px; color: rgba(255,255,255,0.65); margin-bottom: 40px; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .contact-form { background: rgba(255,255,255,0.06); border: 0.5px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 32px; max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .form-input {
+      width: 100%; padding: 11px 14px;
+      background: rgba(255,255,255,0.08); border: 0.5px solid rgba(255,255,255,0.15);
+      border-radius: 8px; font-size: 14px; color: white;
+      font-family: 'Inter', sans-serif; outline: none;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,0.35); }
+    .form-input:focus { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.12); }
+    .form-note { font-size: 11px; color: rgba(255,255,255,0.4); text-align: center; }
+
+    /* ── FOOTER ── */
+    footer { padding: 24px 5%; border-top: 0.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; background: var(--white); }
+    .footer-text { font-size: 12px; color: var(--muted); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 12px; color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--slate); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .tracks-grid { grid-template-columns: 1fr; }
+      .multi-inner { grid-template-columns: 1fr; }
+      .multi-mock { display: none; }
+      .planes-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── UTILITY ── */
+    .text-center { text-align: center; }
+    .max-w { max-width: 1100px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <rect x="4" y="15" width="3.4" height="5" rx="0.5" fill="white" opacity="0.55"/>
+        <rect x="9" y="11" width="3.4" height="9" rx="0.5" fill="white" opacity="0.78"/>
+        <rect x="14" y="7" width="3.4" height="13" rx="0.5" fill="white"/>
+        <path d="M16.2 3.5 L21 3.5 L21 8.3 L16.2 3.5 Z" fill="white"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">Expert<span>App</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#caracteristicas">Características</a>
+    <a href="#planes">Planes</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <div class="nav-actions">
+    <a href="https://app.expertapp.cl" class="btn btn-outline">Iniciar sesión</a>
+    <a href="#contacto" class="btn btn-primary">Solicitar demo</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Ilustración SVG de fondo -->
+  <svg class="hero-bg-svg" viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+
+    <!-- Gráfico de barras izquierda -->
+    <g transform="translate(60, 80)" opacity="0.7">
+      <rect x="0"  y="120" width="28" height="80"  rx="4" fill="#BFDBFE"/>
+      <rect x="40" y="80"  width="28" height="120" rx="4" fill="#93C5FD"/>
+      <rect x="80" y="40"  width="28" height="160" rx="4" fill="#60A5FA"/>
+      <rect x="120" y="10" width="28" height="190" rx="4" fill="#2563EB"/>
+      <!-- flecha arriba -->
+      <path d="M134 6 L148 6 L148 20 L134 6 Z" fill="#1E40AF"/>
+      <!-- línea base -->
+      <line x1="0" y1="202" x2="160" y2="202" stroke="#BFDBFE" stroke-width="1.5"/>
+    </g>
+
+    <!-- Tarjeta KPI izquierda -->
+    <g transform="translate(30, 310)" opacity="0.6">
+      <rect width="160" height="72" rx="12" fill="white" stroke="#BFDBFE" stroke-width="1"/>
+      <rect x="12" y="14" width="30" height="30" rx="8" fill="#EFF6FF"/>
+      <rect x="18" y="22" width="6" height="14" rx="2" fill="#2563EB" opacity="0.4"/>
+      <rect x="26" y="18" width="6" height="18" rx="2" fill="#2563EB" opacity="0.7"/>
+      <rect x="34" y="14" width="6" height="22" rx="2" fill="#2563EB"/>
+      <rect x="54" y="16" width="80" height="8" rx="4" fill="#E2E8F0"/>
+      <rect x="54" y="30" width="50" height="14" rx="4" fill="#BFDBFE"/>
+      <rect x="54" y="50" width="70" height="6" rx="3" fill="#F1F5F9"/>
+    </g>
+
+    <!-- Gráfico circular derecha -->
+    <g transform="translate(1040, 60)" opacity="0.65">
+      <circle cx="60" cy="60" r="55" fill="none" stroke="#BFDBFE" stroke-width="12"/>
+      <circle cx="60" cy="60" r="55" fill="none" stroke="#2563EB" stroke-width="12"
+        stroke-dasharray="172 173" stroke-dashoffset="43" stroke-linecap="round"/>
+      <circle cx="60" cy="60" r="55" fill="none" stroke="#60A5FA" stroke-width="12"
+        stroke-dasharray="86 259" stroke-dashoffset="-129" stroke-linecap="round"/>
+      <text x="60" y="55" text-anchor="middle" fill="#1E40AF" font-size="18" font-weight="700" font-family="Inter,sans-serif">68%</text>
+      <text x="60" y="72" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="Inter,sans-serif">ventas</text>
+    </g>
+
+    <!-- Tarjeta pedido derecha arriba -->
+    <g transform="translate(980, 200)" opacity="0.6">
+      <rect width="190" height="80" rx="12" fill="white" stroke="#BFDBFE" stroke-width="1"/>
+      <rect x="12" y="14" width="30" height="30" rx="8" fill="#D1FAE5"/>
+      <!-- ícono check -->
+      <path d="M21 29 L26 34 L35 23" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="54" y="16" width="90" height="8" rx="4" fill="#E2E8F0"/>
+      <rect x="54" y="30" width="55" height="10" rx="4" fill="#D1FAE5"/>
+      <rect x="12" y="56" width="165" height="6" rx="3" fill="#F1F5F9"/>
+      <rect x="12" y="66" width="120" height="6" rx="3" fill="#F1F5F9"/>
+    </g>
+
+    <!-- Tarjeta ingresos derecha abajo -->
+    <g transform="translate(1000, 340)" opacity="0.55">
+      <rect width="170" height="90" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <text x="14" y="28" fill="#94A3B8" font-size="9" font-family="Inter,sans-serif">Ingresos del mes</text>
+      <text x="14" y="54" fill="#1E40AF" font-size="22" font-weight="700" font-family="Sora,sans-serif">$4.8M</text>
+      <rect x="14" y="66" width="60" height="8" rx="4" fill="#BFDBFE"/>
+      <rect x="82" y="66" width="40" height="8" rx="4" fill="#D1FAE5"/>
+      <!-- mini flecha arriba -->
+      <path d="M132 68 L140 60 L148 68" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+
+    <!-- Línea de tendencia centro -->
+    <g transform="translate(340, 60)" opacity="0.25">
+      <path d="M0 180 Q80 140 160 100 Q240 60 320 30 Q400 10 480 20" stroke="#2563EB" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="480" cy="20" r="5" fill="#2563EB"/>
+      <circle cx="320" cy="30" r="4" fill="#60A5FA"/>
+      <circle cx="160" cy="100" r="4" fill="#93C5FD"/>
+    </g>
+
+    <!-- Ícono tienda centro-izquierda -->
+    <g transform="translate(220, 160)" opacity="0.18">
+      <rect width="80" height="80" rx="20" fill="#2563EB"/>
+      <path d="M18 30 L62 30 L58 55 L22 55 Z" fill="white"/>
+      <path d="M14 30 L20 18 L60 18 L66 30" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="32" y="38" width="16" height="17" rx="3" fill="#2563EB"/>
+    </g>
+
+    <!-- Ícono Instagram centro-derecha -->
+    <g transform="translate(880, 160)" opacity="0.18">
+      <rect width="80" height="80" rx="20" fill="#E1306C"/>
+      <rect x="20" y="20" width="40" height="40" rx="12" stroke="white" stroke-width="3.5" fill="none"/>
+      <circle cx="40" cy="40" r="10" stroke="white" stroke-width="3" fill="none"/>
+      <circle cx="52" cy="27" r="3" fill="white"/>
+    </g>
+
+    <!-- Puntos decorativos -->
+    <g opacity="0.15">
+      <circle cx="500" cy="40"  r="4" fill="#2563EB"/>
+      <circle cx="560" cy="60"  r="3" fill="#2563EB"/>
+      <circle cx="620" cy="30"  r="5" fill="#2563EB"/>
+      <circle cx="680" cy="50"  r="3" fill="#2563EB"/>
+      <circle cx="740" cy="20"  r="4" fill="#2563EB"/>
+      <circle cx="460" cy="460" r="4" fill="#2563EB"/>
+      <circle cx="520" cy="480" r="3" fill="#2563EB"/>
+      <circle cx="600" cy="470" r="5" fill="#2563EB"/>
+      <circle cx="660" cy="490" r="3" fill="#2563EB"/>
+      <circle cx="720" cy="460" r="4" fill="#2563EB"/>
+    </g>
+
+    <!-- Líneas de cuadrícula suaves -->
+    <g opacity="0.06" stroke="#2563EB" stroke-width="1">
+      <line x1="0" y1="130" x2="1200" y2="130"/>
+      <line x1="0" y1="260" x2="1200" y2="260"/>
+      <line x1="0" y1="390" x2="1200" y2="390"/>
+      <line x1="300" y1="0" x2="300" y2="520"/>
+      <line x1="600" y1="0" x2="600" y2="520"/>
+      <line x1="900" y1="0" x2="900" y2="520"/>
+    </g>
+
+  </svg>
+  <div class="hero-badge">
+    <i class="ti ti-rocket"></i>
+    Hecho para emprendedores
+  </div>
+  <h1 class="sora">
+    ¿Vendes por Instagram o TikTok?<br>
+    <span>Deja de perder clientes en los DMs</span>
+  </h1>
+  <p>ExpertApp organiza tus clientes, pedidos y ventas en un solo lugar. También es la única plataforma que te permite gestionar varias empresas a la vez.</p>
+  <div class="hero-actions">
+    <a href="#contacto" class="btn btn-primary btn-lg">
+      <i class="ti ti-calendar"></i>
+      Quiero una demo gratuita
+    </a>
+    <a href="https://app.expertapp.cl" class="btn btn-outline btn-lg">Iniciar sesión</a>
+  </div>
+  <div class="hero-trust">
+    <div class="hero-trust-item"><i class="ti ti-check"></i> Sin tarjeta de crédito</div>
+    <div class="hero-trust-item"><i class="ti ti-check"></i> Demo personalizada</div>
+    <div class="hero-trust-item"><i class="ti ti-check"></i> 100% en español</div>
+    <div class="hero-trust-item"><i class="ti ti-check"></i> Soporte en Chile</div>
+  </div>
+</section>
+
+<!-- PARA QUIÉN ES -->
+<section class="tracks" id="como-funciona">
+  <div class="max-w">
+    <div class="text-center">
+      <div class="section-label">Para quién es</div>
+      <h2 class="section-title sora">Dos tipos de negocios, una sola plataforma</h2>
+      <p class="section-sub" style="margin: 0 auto;">Elige el camino que se ajusta a tu realidad.</p>
+    </div>
+    <div class="tracks-grid">
+      <!-- TRACK SOCIAL -->
+      <div class="track-card social">
+        <div class="track-icon social-ic">
+          <i class="ti ti-brand-instagram" style="font-size:22px;color:white;"></i>
+        </div>
+        <div>
+          <div class="track-title">Ventas por redes sociales</div>
+          <p class="track-desc">Para quienes venden ropa, accesorios, repostería, servicios o cualquier producto por Instagram, TikTok o WhatsApp.</p>
+        </div>
+        <div class="track-feats">
+          <div class="track-feat"><i class="ti ti-check"></i> Tienda pública para tu bio</div>
+          <div class="track-feat"><i class="ti ti-check"></i> Gestión de pedidos con seguimiento</div>
+          <div class="track-feat"><i class="ti ti-check"></i> Catálogo de productos con fotos</div>
+          <div class="track-feat"><i class="ti ti-check"></i> Comprobantes de pago integrados</div>
+          <div class="track-feat"><i class="ti ti-check"></i> Control de despachos (Starken, Chilexpress)</div>
+        </div>
+        <a href="#contacto" class="btn btn-primary" style="background:white;color:#1E3A5F;margin-top:8px;">Quiero este plan →</a>
+      </div>
+      <!-- TRACK EMPRESA -->
+      <div class="track-card empresa">
+        <div class="track-icon empresa-ic">
+          <i class="ti ti-building-store" style="font-size:22px;color:#2563EB;"></i>
+        </div>
+        <div>
+          <div class="track-title">Empresa o negocio tradicional</div>
+          <p class="track-desc" style="color:#64748B;">Para emprendedores y empresas que necesitan gestionar clientes, contratos, facturación y equipo comercial.</p>
+        </div>
+        <div class="track-feats">
+          <div class="track-feat"><i class="ti ti-check"></i> CRM completo de clientes y contratos</div>
+          <div class="track-feat"><i class="ti ti-check"></i> Pipeline de ventas y cotizaciones</div>
+          <div class="track-feat"><i class="ti ti-check"></i> Facturación y control de cobros</div>
+          <div class="track-feat"><i class="ti ti-check"></i> Agenda, tareas y alertas de vencimiento</div>
+          <div class="track-feat"><i class="ti ti-check"></i> Multi-empresa — gestiona varias a la vez</div>
+        </div>
+        <a href="#contacto" class="btn btn-ghost" style="margin-top:8px;">Quiero este plan →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN POINTS -->
+<section class="pain">
+  <div class="max-w">
+    <h2 class="pain-title sora">¿Te suena familiar?</h2>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <i class="ti ti-message-circle-x pain-icon"></i>
+        <div>
+          <div class="pain-card-title">Clientes perdidos en los DMs</div>
+          <div class="pain-card-desc">Respondes cientos de mensajes y se te olvida a quién cotizaste o qué quedó pendiente.</div>
+        </div>
+      </div>
+      <div class="pain-card">
+        <i class="ti ti-table-off pain-icon"></i>
+        <div>
+          <div class="pain-card-title">El Excel que no funciona</div>
+          <div class="pain-card-desc">Tienes una hoja de pedidos que siempre está desactualizada y nunca refleja la realidad.</div>
+        </div>
+      </div>
+      <div class="pain-card">
+        <i class="ti ti-coin-off pain-icon"></i>
+        <div>
+          <div class="pain-card-title">No sabes cuánto te deben</div>
+          <div class="pain-card-desc">Pierdes el hilo de quién pagó, cuánto te transfirieron y qué cobros están pendientes.</div>
+        </div>
+      </div>
+      <div class="pain-card">
+        <i class="ti ti-building-store pain-icon"></i>
+        <div>
+          <div class="pain-card-title">Manejas varias empresas a la vez</div>
+          <div class="pain-card-desc">Tienes dos o tres negocios y no hay herramienta que los centralice sin mezclar todo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="caracteristicas">
+  <div class="max-w">
+    <div class="text-center">
+      <div class="section-label">Características</div>
+      <h2 class="section-title sora">Todo lo que necesita tu negocio</h2>
+      <p class="section-sub" style="margin: 0 auto;">Módulos integrados que trabajan juntos para que tengas el control total.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-shopping-bag"></i></div>
+        <div class="feat-title">Pedidos y despachos</div>
+        <div class="feat-desc">Registra pedidos, controla estados (confirmado, pagado, despachado, entregado) y gestiona couriers con número de tracking.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-store"></i></div>
+        <div class="feat-title">Tienda pública</div>
+        <div class="feat-desc">URL única para tu bio de Instagram y TikTok. Tus clientes ven tu catálogo, hacen su pedido y suben el comprobante de pago.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-users"></i></div>
+        <div class="feat-title">Clientes y contratos</div>
+        <div class="feat-desc">Ficha completa por cliente, historial de contratos, documentos adjuntos y alertas de vencimiento automáticas.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-layout-kanban"></i></div>
+        <div class="feat-title">Pipeline de ventas</div>
+        <div class="feat-desc">Tablero Kanban para visualizar tu embudo de ventas. Arrastra oportunidades entre etapas y nunca pierdas un cierre.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-receipt"></i></div>
+        <div class="feat-title">Facturación</div>
+        <div class="feat-desc">Emite y controla tus facturas, vincula contratos con órdenes de compra y lleva el control de lo pendiente por cobrar.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><i class="ti ti-calendar"></i></div>
+        <div class="feat-title">Agenda y tareas</div>
+        <div class="feat-desc">Calendario combinado con todos los eventos y tareas de tu empresa. Alertas automáticas para que nunca pierdas un vencimiento.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MULTIEMPRESA -->
+<section class="multi">
+  <div class="multi-inner">
+    <div>
+      <div class="section-label">Multi-empresa</div>
+      <h2 class="section-title sora">Una cuenta,<br>todas tus empresas</h2>
+      <p style="font-size:15px;color:var(--slate);line-height:1.75;margin-top:10px;">¿Tienes más de un negocio? ExpertApp es la única plataforma en Chile que te permite gestionar varias empresas simultáneamente desde una sola sesión. Cambia de empresa en un clic, con datos completamente separados.</p>
+      <div class="multi-feats">
+        <div class="multi-feat"><i class="ti ti-check"></i> Clientes y contratos separados por empresa</div>
+        <div class="multi-feat"><i class="ti ti-check"></i> Facturación independiente por empresa</div>
+        <div class="multi-feat"><i class="ti ti-check"></i> Usuarios y roles por empresa</div>
+        <div class="multi-feat"><i class="ti ti-check"></i> Un solo login para todo</div>
+      </div>
+    </div>
+    <div class="multi-mock">
+      <div class="mock-header">
+        <div class="mock-logo-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="15" width="3.4" height="5" rx="0.5" fill="white" opacity="0.55"/>
+            <rect x="9" y="11" width="3.4" height="9" rx="0.5" fill="white" opacity="0.78"/>
+            <rect x="14" y="7" width="3.4" height="13" rx="0.5" fill="white"/>
+            <path d="M16.2 3.5 L21 3.5 L21 8.3 L16.2 3.5 Z" fill="white"/>
+          </svg>
+        </div>
+        <span class="mock-logo-text">Expert<span>App</span></span>
+      </div>
+      <div class="mock-company active">
+        <div class="mock-dot" style="background:#2563EB;"></div>
+        <span class="mock-company-name">Ropa Urbana CL</span>
+        <i class="ti ti-check" style="font-size:12px;color:#2563EB;"></i>
+      </div>
+      <div class="mock-company">
+        <div class="mock-dot" style="background:#059669;"></div>
+        <span class="mock-company-name mock-company-name-inactive">Postres &amp; Tortas</span>
+      </div>
+      <div class="mock-company">
+        <div class="mock-dot" style="background:#7C3AED;"></div>
+        <span class="mock-company-name mock-company-name-inactive">Servicios de Diseño</span>
+      </div>
+      <div class="mock-hint">Cambia de empresa en 1 clic</div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section class="planes" id="planes">
+  <div class="max-w text-center">
+    <div class="section-label">Planes</div>
+    <h2 class="section-title sora">Elige según tu etapa</h2>
+    <p class="section-sub" style="margin:0 auto;">Precios pensados para emprendedores chilenos. Sin letra chica.</p>
+
+    <div class="planes-tabs">
+      <button class="planes-tab active" onclick="showPlanes('social', this)">Ventas en redes</button>
+      <button class="planes-tab" onclick="showPlanes('empresa', this)">Empresa</button>
+    </div>
+
+    <!-- PLANES SOCIAL -->
+    <div id="planes-social" class="planes-grid">
+      <div class="plan-card">
+        <div class="plan-name sora">Social Starter</div>
+        <p class="plan-desc">Para quienes están comenzando a vender por redes.</p>
+        <div class="plan-feats">
+          <div class="plan-feat"><i class="ti ti-check"></i>1 empresa</div>
+          <div class="plan-feat"><i class="ti ti-check"></i>Tienda pública con catálogo</div>
+          <div class="plan-feat"><i class="ti ti-check"></i>Gestión de pedidos</div>
+          <div class="plan-feat"><i class="ti ti-check"></i>Hasta 2 usuarios</div>
+        </div>
+        <a href="#contacto" class="plan-cta outline">Solicitar info</a>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-popular">Más popular</div>
+        <div class="plan-name sora">Social Pro</div>
+        <p class="plan-desc">Para vendedores con mayor volumen y equipo de trabajo.</p>
+        <div class="plan-feats">
+          <div class="plan-feat"><i class="ti ti-check"></i>1 empresa</div>
+          <div class="plan-feat"><i class="ti ti-check"></i>Tienda pública + comprobante de pago</div>
+          <div class="plan-feat"><i class="ti ti-check"></i>Gestión avanzada de pedidos y despachos</div>
+          <div class="plan-feat"><i class="ti ti-check"></i>Clientes y seguimiento</div>
+          <div class="plan-feat"><i class="ti ti-check"></i>Hasta 5 usuarios</div>
+        </div>
+        <a href="#contacto" class="plan-cta primary">Solicitar info</a>
+      </div>
+    </div>
+
+    <!-- PLANES EMPRESA -->
+    <div id="planes-empresa" class="planes-grid" style="display:none;">
+      <div class="plan-card">
+        <div class="plan-name sora">Starter</div>
+        <p class="plan-desc">Para negocios que están comenzando su gestión comercial.</p>
+        <div class="plan-feats">
+          <div class="plan-feat"><i class="ti ti-check"></i>1 empresa</div>
+          <div class="plan-feat"><i class="ti ti-check"></i>Clientes y contratos</div>
+          <div class="plan-feat"><i class="ti ti-check"></i>Agenda y tareas</div>
+          <div class="plan-feat"><i class="ti ti-check"></i>Hasta 3 usuarios</div>
+        </div>
+        <a href="#contacto" class="plan-cta outline">Solicitar info</a>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-popular">Más popular</div>
+        <div class="plan-name sora">Pro</div>
+        <p class="plan-desc">Para empresas con operación más compleja y equipo comercial.</p>
+        <div class="plan-feats">
+          <div class="plan-feat"><i class="ti ti-check"></i>1 empresa</div>
+          <div class="plan-feat"><i class="ti ti-check"></i>Todos los módulos</div>
+          <div class="plan-feat"><i class="ti ti-check"></i>Pipeline y cotizaciones</div>
+          <div class="plan-feat"><i class="ti ti-check"></i>Facturación y metas</div>
+          <div class="plan-feat"><i class="ti ti-check"></i>Hasta 10 usuarios</div>
+        </div>
+        <a href="#contacto" class="plan-cta primary">Solicitar info</a>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name sora">Multi</div>
+        <p class="plan-desc">Para quienes gestionan dos o más empresas simultáneamente.</p>
+        <div class="plan-feats">
+          <div class="plan-feat"><i class="ti ti-check"></i>Empresas ilimitadas</div>
+          <div class="plan-feat"><i class="ti ti-check"></i>Todos los módulos</div>
+          <div class="plan-feat"><i class="ti ti-check"></i>Usuarios ilimitados</div>
+          <div class="plan-feat"><i class="ti ti-check"></i>Soporte prioritario</div>
+        </div>
+        <a href="#contacto" class="plan-cta outline">Solicitar info</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contacto">
+  <h2 class="sora">¿Lista para ordenar tu negocio?</h2>
+  <p>Déjanos tus datos y te contactamos para mostrarte cómo ExpertApp funciona con tu tipo de negocio.</p>
+  <div class="contact-form">
+    <input class="form-input" type="text" placeholder="Tu nombre" id="f-nombre" />
+    <input class="form-input" type="email" placeholder="Tu correo electrónico" id="f-email" />
+    <input class="form-input" type="text" placeholder="Tu teléfono (+56 9...)" id="f-telefono" />
+    <input class="form-input" type="text" placeholder="¿Qué vendes o qué tipo de negocio tienes?" id="f-negocio" />
+    <button class="btn btn-primary btn-lg" style="width:100%;justify-content:center;" onclick="enviarForm()">
+      <i class="ti ti-calendar"></i>
+      Quiero una demo gratuita
+    </button>
+    <p class="form-note">Te respondemos en menos de 24 horas · Sin compromisos</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon" style="width:26px;height:26px;border-radius:6px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+        <rect x="4" y="15" width="3.4" height="5" rx="0.5" fill="white" opacity="0.55"/>
+        <rect x="9" y="11" width="3.4" height="9" rx="0.5" fill="white" opacity="0.78"/>
+        <rect x="14" y="7" width="3.4" height="13" rx="0.5" fill="white"/>
+        <path d="M16.2 3.5 L21 3.5 L21 8.3 L16.2 3.5 Z" fill="white"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text" style="font-size:14px;">Expert<span>App</span></span>
+  </a>
+  <span class="footer-text">© 2026 ExpertApp — Todos los derechos reservados</span>
+  <div class="footer-links">
+    <a href="#">Política de privacidad</a>
+    <a href="#">Términos de uso</a>
+    <a href="mailto:hola@expertapp.cl">hola@expertapp.cl</a>
+  </div>
+</footer>
+
+<script>
+  function showPlanes(tipo, btn) {
+    document.getElementById('planes-social').style.display = tipo === 'social' ? 'grid' : 'none'
+    document.getElementById('planes-empresa').style.display = tipo === 'empresa' ? 'grid' : 'none'
+    document.querySelectorAll('.planes-tab').forEach(t => t.classList.remove('active'))
+    btn.classList.add('active')
+  }
+
+  function enviarForm() {
+    const nombre = document.getElementById('f-nombre').value
+    const email = document.getElementById('f-email').value
+    if (!nombre || !email) { alert('Por favor ingresa tu nombre y correo.'); return }
+    alert('¡Gracias ' + nombre + '! Te contactaremos pronto para agendar tu demo.')
+    document.querySelectorAll('.form-input').forEach(i => i.value = '')
+  }
+</script>
+</body>
+</html>
